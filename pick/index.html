@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>온도37 PICK | 추천템 번호판</title>
+  <meta name="description" content="스레드 @40on_do에서 소개해 드린 살림·육아·생활 추천 아이템 번호판 모음입니다.">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg: #F8F9FA;
+      --card-bg: #FFFFFF;
+      --text-main: #191F28;
+      --text-sub: #4E5968;
+      --text-muted: #8B95A1;
+      --primary: #FF4E6B;
+      --primary-light: #FFF0F2;
+      --border: #E5E8EB;
+      --coupang: #E03838;
+      --radius: 16px;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 80px;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    /* Header */
+    header {
+      padding: 28px 0 20px;
+      text-align: center;
+    }
+    .profile-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .profile-badge span {
+      color: var(--primary);
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      letter-spacing: -0.4px;
+    }
+    .sub-text {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Search & Filter Bar */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      padding: 10px 0 14px;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      width: 100%;
+      height: 46px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0 16px 0 42px;
+      font-size: 15px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 78, 107, 0.12);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Category Chips */
+    .chips-wrapper {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chips-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+    .chip {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .chip.active {
+      background: var(--text-main);
+      color: #FFFFFF;
+      border-color: var(--text-main);
+    }
+
+    /* Item Cards */
+    .items-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 6px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      transition: transform 0.15s, box-shadow 0.15s;
+      position: relative;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .card:active {
+      transform: scale(0.99);
+    }
+    .card-img-wrap {
+      width: 90px;
+      height: 90px;
+      border-radius: 12px;
+      background: #F2F4F6;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .num-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.2px;
+    }
+    .category-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: -0.3px;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .btn-buy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 38px;
+      background: #FEE500;
+      color: #191F28;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn-buy.coupang {
+      background: #F0F4FF;
+      color: #0055FE;
+      border: 1px solid #D6E4FF;
+    }
+    .btn-buy.coupang:active {
+      background: #E1ECFF;
+    }
+
+    /* Notice & Footer */
+    .notice-box {
+      margin-top: 24px;
+      padding: 14px 16px;
+      background: #F2F4F6;
+      border-radius: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .notice-box strong {
+      color: var(--text-sub);
+    }
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    footer a {
+      color: var(--text-sub);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px 0;
+      color: var(--text-muted);
+      font-size: 14px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="profile-badge">
+        <span>●</span> 마흔의 온도 @40on_do
+      </div>
+      <h1>📌 추천템 번호판 모음</h1>
+      <p class="sub-text">스레드에서 보신 번호를 검색하거나 확인해 보세요.</p>
+    </header>
+
+    <div class="sticky-bar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="번호 또는 상품명 검색 (예: 1, 가습기, 트리)">
+      </div>
+
+      <div class="chips-wrapper" id="categoryChips">
+        <button class="chip active" data-cat="all">전체</button>
+        <button class="chip" data-cat="winter">겨울·난방</button>
+        <button class="chip" data-cat="kids">예비초등·육아</button>
+        <button class="chip" data-cat="living">살림·생활</button>
+        <button class="chip" data-cat="gift">연말·선물</button>
+      </div>
+    </div>
+
+    <div class="items-grid" id="itemsList">
+      <!-- Item 01 -->
+      <div class="card" data-num="1" data-cat="winter" data-keywords="1 01 가습기 미니 세척 통세척 침대 책상 코막힘">
+        <div class="card-img-wrap">💧</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="num-badge">No. 01</span>
+            <span class="category-tag">겨울·난방</span>
+          </div>
+          <div class="card-title">세척 편한 미니 탁상용 가습기</div>
+          <div class="card-desc">난방 틀고 코 바짝 마를 때 침대 옆·책상용. 물통 씻기 편한 게 최고예요.</div>
+          <a href="https://link.coupang.com/a/b9Xxxx" target="_blank" class="btn-buy coupang">
+            쿠팡에서 확인하기 →
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 02 -->
+      <div class="card" data-num="2" data-cat="winter" data-keywords="2 02 발난로 파티션히터 접이식 온열 발시림 난방비">
+        <div class="card-img-wrap">🔥</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="num-badge">No. 02</span>
+            <span class="category-tag">겨울·난방</span>
+          </div>
+          <div class="card-title">책상 밑 3단 접이식 파티션 발난로</div>
+          <div class="card-desc">보일러 올리긴 아깝고 발끝 시릴 때 필수. 소음 냄새 없이 온기 싹 돌아요.</div>
+          <a href="https://link.coupang.com/a/b9Xxxx" target="_blank" class="btn-buy coupang">
+            쿠팡에서 확인하기 →
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 03 -->
+      <div class="card" data-num="3" data-cat="winter living" data-keywords="3 03 룸슈즈 슬리퍼 극세사 방한 털실내화 층간소음">
+        <div class="card-img-wrap">🩴</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="num-badge">No. 03</span>
+            <span class="category-tag">살림·생활</span>
+          </div>
+          <div class="card-title">극세사 푹신 털 룸슈즈 (층간소음 방지)</div>
+          <div class="card-desc">맨발로 다니면 발 트고 시린 집 필수. 바닥 도톰해서 발소리도 싹 잡아줘요.</div>
+          <a href="https://link.coupang.com/a/b9Xxxx" target="_blank" class="btn-buy coupang">
+            쿠팡에서 확인하기 →
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 04 -->
+      <div class="card" data-num="4" data-cat="winter gift" data-keywords="4 04 손난로 충전식 보조배터리 등하원 출근 칼바람 핫팩">
+        <div class="card-img-wrap">🧤</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="num-badge">No. 04</span>
+            <span class="category-tag">겨울·난방</span>
+          </div>
+          <div class="card-title">양면 발열 충전식 포켓 손난로</div>
+          <div class="card-desc">매일 버리는 핫팩 대신 주머니 쏙. 켜자마자 바로 따뜻해져서 등하원 때 딱.</div>
+          <a href="https://link.coupang.com/a/b9Xxxx" target="_blank" class="btn-buy coupang">
+            쿠팡에서 확인하기 →
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 05 -->
+      <div class="card" data-num="5" data-cat="living" data-keywords="5 05 텀블러 보온 스테인리스 대용량 티포트 차 따뜻한물">
+        <div class="card-img-wrap">☕</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="num-badge">No. 05</span>
+            <span class="category-tag">살림·생활</span>
+          </div>
+          <div class="card-title">보온력 오래가는 대용량 손잡이 텀블러</div>
+          <div class="card-desc">겨울철 따뜻한 차 하루 종일 식지 않게. 입구 넓어서 세척하기도 편해요.</div>
+          <a href="https://link.coupang.com/a/b9Xxxx" target="_blank" class="btn-buy coupang">
+            쿠팡에서 확인하기 →
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 06 -->
+      <div class="card" data-num="6" data-cat="gift" data-keywords="6 06 핸드크림 립밤 세트 연말 선물 지인 유치원선생님 단체">
+        <div class="card-img-wrap">🎁</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="num-badge">No. 06</span>
+            <span class="category-tag">연말·선물</span>
+          </div>
+          <div class="card-title">연말 부담 없는 핸드크림 & 립밤 세트</div>
+          <div class="card-desc">유치원 선생님, 지인들 가볍게 마음 전할 때. 호불호 없이 누구나 잘 써요.</div>
+          <a href="https://link.coupang.com/a/b9Xxxx" target="_blank" class="btn-buy coupang">
+            쿠팡에서 확인하기 →
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 07 -->
+      <div class="card" data-num="7" data-cat="kids" data-keywords="7 07 책가방 신학기 초등학생 예비초등 실내화가방 입학준비">
+        <div class="card-img-wrap">🎒</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="num-badge">No. 07</span>
+            <span class="category-tag">예비초등·육아</span>
+          </div>
+          <div class="card-title">초경량 저학년 신학기 책가방 세트</div>
+          <div class="card-desc">취학통지서 나올 때 미리 찜하기. 인기 색상은 1월 되면 품절 뜨더라고요.</div>
+          <a href="https://link.coupang.com/a/b9Xxxx" target="_blank" class="btn-buy coupang">
+            쿠팡에서 확인하기 →
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 08 -->
+      <div class="card" data-num="8" data-cat="kids" data-keywords="8 08 보드게임 집콕 겨울방학 만들기키트 장난감 유아">
+        <div class="card-img-wrap">🎲</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="num-badge">No. 08</span>
+            <span class="category-tag">예비초등·육아</span>
+          </div>
+          <div class="card-title">겨울방학 집콕 시간순삭 패밀리 보드게임</div>
+          <div class="card-desc">추운 날 방학 내내 영상만 보여줄 수 없을 때. 아이랑 둘이 앉아 놀기 좋아요.</div>
+          <a href="https://link.coupang.com/a/b9Xxxx" target="_blank" class="btn-buy coupang">
+            쿠팡에서 확인하기 →
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 09 -->
+      <div class="card" data-num="9" data-cat="living winter" data-keywords="9 09 성에제거기 워셔액 한파 눈 눈길 차량 자동차 눈치우기">
+        <div class="card-img-wrap">🚗</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="num-badge">No. 09</span>
+            <span class="category-tag">살림·생활</span>
+          </div>
+          <div class="card-title">차량용 스크래퍼 성에제거기 & 겨울 워셔액</div>
+          <div class="card-desc">눈 오고 나면 배송 밀려요. 영하 떨어지기 전에 트렁크에 미리 쟁여두기.</div>
+          <a href="https://link.coupang.com/a/b9Xxxx" target="_blank" class="btn-buy coupang">
+            쿠팡에서 확인하기 →
+          </a>
+        </div>
+      </div>
+
+      <!-- Item 10 -->
+      <div class="card" data-num="10" data-cat="gift living" data-keywords="10 미니트리 크리스마스트리 전구 무드등 홈파티 연말">
+        <div class="card-img-wrap">🎄</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="num-badge">No. 10</span>
+            <span class="category-tag">연말·선물</span>
+          </div>
+          <div class="card-title">완성형 탁상용 크리스마스 미니 트리</div>
+          <div class="card-desc">큰 트리 치우기 번거로울 때 딱. 불 끄고 켜두면 아이도 너무 좋아해요.</div>
+          <a href="https://link.coupang.com/a/b9Xxxx" target="_blank" class="btn-buy coupang">
+            쿠팡에서 확인하기 →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      검색된 번호나 상품이 없어요 🥲<br>다른 검색어를 입력해 보세요.
+    </div>
+
+    <div class="notice-box">
+      <strong>안내사항</strong><br>
+      이 페이지는 쿠팡 파트너스 및 제휴 마케팅 활동의 일환으로, 구매 시 링크 제공자에게 일정액의 수수료가 제공될 수 있습니다. (구매자 부담 금액은 동일합니다)
+    </div>
+
+    <footer>
+      <p>마흔의 온도 · <a href="https://www.threads.net/@40on_do" target="_blank">Threads @40on_do</a></p>
+    </footer>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.card');
+    const emptyState = document.getElementById('emptyState');
+
+    let currentCategory = 'all';
+
+    function filterItems() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const cat = card.getAttribute('data-cat') || '';
+        const keywords = card.getAttribute('data-keywords') || '';
+        const title = card.querySelector('.card-title').innerText.toLowerCase();
+        const num = card.getAttribute('data-num') || '';
+
+        const matchCat = (currentCategory === 'all') || cat.includes(currentCategory);
+        const matchQuery = !query || 
+                           keywords.toLowerCase().includes(query) || 
+                           title.includes(query) || 
+                           num === query ||
+                           ('no.' + num) === query ||
+                           ('no. ' + num) === query ||
+                           (num + '번') === query;
+
+        if (matchCat && matchQuery) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      emptyState.style.display = (visibleCount === 0) ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', filterItems);
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentCategory = chip.getAttribute('data-cat');
+        filterItems();
+      });
+    });
+
+    // URL 쿼리스트링 처리 (예: ?no=1 바로 검색)
+    const urlParams = new URLSearchParams(window.location.search);
+    const noParam = urlParams.get('no');
+    if (noParam) {
+      searchInput.value = noParam;
+      filterItems();
+    }
+  </script>
+</body>
+</html>
